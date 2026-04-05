@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAVEN — Curated Goods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announce">
+    Free shipping on orders above <strong>Rs. 999</strong> &nbsp;|&nbsp;
+    Use code <strong>HAVEN10</strong> for 10% off your first order
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <nav class="nav-left">
+        <a href="#">Collections</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Sale</a>
+      </nav>
+      <a href="#" class="logo">HAV<span>E</span>N</a>
+      <nav class="nav-right">
+        <a href="#">Account</a>
+        <button class="cart-btn" onclick="openCart()">
+          Cart
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SEARCH BAR -->
+  <div class="search-strip">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search products, brands, categories..." />
+      <button onclick="doSearch()">Search</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-line"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">New Season — Spring 2025</div>
+        <h1 class="hero-headline">Curated goods,<br><em>refined taste.</em></h1>
+        <p class="hero-sub">
+          From precision electronics to everyday essentials — every product
+          in our catalogue is chosen with purpose and care.
+        </p>
+        <a href="#products" class="hero-cta">
+          Shop the Collection
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-cards">
+          <div class="hero-card">
+            <div class="hero-card-label">Products Available</div>
+            <div class="hero-card-val">500+ Curated Items</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-label">Categories</div>
+            <div class="hero-card-val">4 Sections</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-label">Average Rating</div>
+            <div class="hero-card-val">4.6 / 5.0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY TABS -->
+  <div class="cat-nav">
+    <div class="cat-nav-inner">
+      <button class="cat-tab active"  onclick="filterCategory('all', this)">All Products</button>
+      <button class="cat-tab"         onclick="filterCategory('electronics', this)">Electronics</button>
+      <button class="cat-tab"         onclick="filterCategory('fashion', this)">Fashion</button>
+      <button class="cat-tab"         onclick="filterCategory('home', this)">Home Appliances</button>
+      <button class="cat-tab"         onclick="filterCategory('books', this)">Books</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-wrap" id="products">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-title">Refine Results</div>
+
+      <div class="filter-section">
+        <span class="filter-label">Sort By</span>
+        <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+          <option value="default">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Rating: High to Low</option>
+        </select>
+      </div>
+
+      <div class="filter-section">
+        <span class="filter-label">Price Range</span>
+        <div class="price-display">
+          Rs. 0 &ndash; <span id="priceVal">Rs. 5,000</span>
+        </div>
+        <input type="range" id="priceRange" min="0" max="5000" value="5000" step="100" oninput="updatePrice(this.value)" />
+      </div>
+
+      <div class="filter-section">
+        <span class="filter-label">Minimum Rating</span>
+        <div class="filter-options">
+          <label class="filter-opt star-opt">
+            <input type="radio" name="rating" value="0" checked onchange="applyFilters()" />
+            <span class="stars">
+              <span class="star">&#9733;</span><span class="star">&#9733;</span>
+              <span class="star">&#9733;</span><span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </span>
+            <span style="font-size:12px;color:var(--muted)">Any</span>
+          </label>
+          <label class="filter-opt star-opt">
+            <input type="radio" name="rating" value="4" onchange="applyFilters()" />
+            <span class="stars">
+              <span class="star">&#9733;</span><span class="star">&#9733;</span>
+              <span class="star">&#9733;</span><span class="star">&#9733;</span>
+              <span class="star empty">&#9733;</span>
+            </span>
+            <span style="font-size:12px;color:var(--muted)">4+ stars</span>
+          </label>
+          <label class="filter-opt star-opt">
+            <input type="radio" name="rating" value="3" onchange="applyFilters()" />
+            <span class="stars">
+              <span class="star">&#9733;</span><span class="star">&#9733;</span>
+              <span class="star">&#9733;</span><span class="star empty">&#9733;</span>
+              <span class="star empty">&#9733;</span>
+            </span>
+            <span style="font-size:12px;color:var(--muted)">3+ stars</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="reset-btn" onclick="resetFilters()">Reset All Filters</button>
+    </aside>
+
+    <!-- PRODUCTS GRID -->
+    <section>
+      <div class="products-header">
+        <h2 class="products-heading" id="sectionHeading">All Products</h2>
+        <span class="products-count" id="productCount">Showing 24 items</span>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo" style="color:var(--paper);font-size:22px;">HAVEN</a>
+          <p>A carefully assembled collection of goods for people who know what they want. Quality over volume, always.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#">Electronics</a>
+          <a href="#">Fashion</a>
+          <a href="#">Home Appliances</a>
+          <a href="#">Books</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Contact</a>
+          <a href="#">Returns</a>
+          <a href="#">Shipping Info</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2025 HAVEN Curated Goods. All rights reserved.</span>
+        <span>Privacy Policy &nbsp;|&nbsp; Terms of Use</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title">Your Cart</h3>
+      <button class="cart-close-btn" onclick="closeCart()" aria-label="Close cart">&#10005;</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
